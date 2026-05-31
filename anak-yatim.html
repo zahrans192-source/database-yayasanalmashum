@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Anak Yatim - Yayasan Al Ma'shum</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4 shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html" style="padding: 0; margin: 0;">
+                <img src="assets/logo_+_outline-removebg-preview (1).png" alt="Logo" height="70" style="margin-top: 8px; margin-bottom: 8px;" class="me-2">
+                <span style="transform: translateY(4px); display: inline-block;">DATABASE YAYASAN AL MA'SHUM</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link text-white fw-bold active" href="anak-yatim.html">Data Anak Yatim</a></li>
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="tpq.html">Data Murid TPQ</a></li>
+                    <li class="nav-item"><a class="nav-link text-white fw-semibold" href="paud.html">Data Murid PAUD</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="mb-4">
+            <h2 class="fw-bold text-danger">Manajemen Data Anak Yatim / Piatu Non Panti </h2>
+            <p class="text-muted">Kelola data anak yatim, piatu, status bantuan sosial, serta penanggung jawab.</p>
+        </div>
+
+        <div class="row g-3 mb-3 align-items-center">
+            <div class="col-md-6">
+                <button class="btn btn-danger fw-bold shadow-sm d-inline-flex align-items-center" data-bs-toggle="modal" data-bs-target="#modalTambah">
+                    <img src="assets/plus.png" alt="Tambah" width="16" height="16" class="me-2" style="filter: invert(1);">
+                    Tambah Data Anak Yatim
+                </button>
+            </div>
+            <div class="col-md-6">
+                <input type="text" id="kotakCari" class="form-control shadow-sm" placeholder="Cari nama anak, NIK, usia, atau penanggung jawab...">
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-danger text-dark">
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Lengkap & NIK</th>
+                                <th>Status</th>
+                                <th>Usia</th>
+                                <th>Penanggung Jawab</th>
+                                <th>Status Bantuan</th>
+                                <th class="text-center">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabelBodyAnakYatim">
+                            <tr><td colspan="7" class="text-center text-muted py-3">Menghubungkan ke Google Cloud...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalTambah" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title fw-bold">➕ Tambah Data Anak Yatim / Piatu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formTambahAnak">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nama Lengkap Anak</label>
+                            <input type="text" class="form-control" id="namaAnak" placeholder="Masukkan nama lengkap..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">NIK (Nomor Induk Kependudukan)</label>
+                            <input type="text" class="form-control" id="nikAnak" placeholder="Masukkan 16 digit NIK..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Status Anak</label>
+                            <select class="form-select" id="statusAnak" required>
+                                <option value="">-- Pilih Status --</option>
+                                <option value="Yatim">Yatim (Ayah Meninggal)</option>
+                                <option value="Piatu">Piatu (Ibu Meninggal)</option>
+                                <option value="Yatim Piatu">Yatim Piatu</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Usia (Tahun)</label>
+                            <input type="number" class="form-control" id="usiaAnak" placeholder="Contoh: 8" min="0" max="25" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Penanggung Jawab (PJ Yayasan)</label>
+                            <input type="text" class="form-control" id="pjAnak" placeholder="Contoh: Pak Rahman, Bu Siti..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Status Bantuan Sosial</label>
+                            <select class="form-select" id="bantuanAnak" required>
+                                <option value="Menerima">Menerima Bantuan</option>
+                                <option value="Belum Menerima">Belum Menerima</option>
+                            </select>
+                        </div>
+                        <div class="modal-footer px-0 pb-0">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-danger fw-bold">Simpan ke Cloud</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalUbah" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-warning text-dark">
+                    <h5 class="modal-title fw-bold">✏️ Ubah Data Anak Yatim / Piatu</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="formUbahAnak">
+                        <input type="hidden" id="editIdAnak">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nama Lengkap Anak</label>
+                            <input type="text" class="form-control" id="editNamaAnak" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">NIK (Nomor Induk Kependudukan)</label>
+                            <input type="text" class="form-control" id="editNikAnak" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Status Anak</label>
+                            <select class="form-select" id="editStatusAnak" required>
+                                <option value="Yatim">Yatim (Ayah Meninggal)</option>
+                                <option value="Piatu">Piatu (Ibu Meninggal)</option>
+                                <option value="Yatim Piatu">Yatim Piatu</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Usia (Tahun)</label>
+                            <input type="number" class="form-control" id="editUsiaAnak" min="0" max="25" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Penanggung Jawab (PJ Yayasan)</label>
+                            <input type="text" class="form-control" id="editPjAnak" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Status Bantuan Sosial</label>
+                            <select class="form-select" id="editBantuanAnak" required>
+                                <option value="Menerima">Menerima Bantuan</option>
+                                <option value="Belum Menerima">Belum Menerima</option>
+                            </select>
+                        </div>
+                        <div class="modal-footer px-0 pb-0">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                            <button type="submit" class="btn btn-warning fw-bold">Perbarui ke Cloud</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, push, onValue, remove, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // Konfigurasi Firebase resmi milik Zahra (Server Singapore)
+        const firebaseConfig = {
+            apiKey: "AIzaSyCZBksYvBX_OBF3gHbrpRrb_cJFOVD2Bj0",
+            authDomain: "database-yayasan-al-ma-shum.firebaseapp.com",
+            databaseURL: "https://database-yayasan-al-ma-shum-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "database-yayasan-al-ma-shum",
+            storageBucket: "database-yayasan-al-ma-shum.firebasestorage.app",
+            messagingSenderId: "52994735594",
+            appId: "1:52994735594:web:289539a03a39d3b8254693",
+            measurementId: "G-D0MNMEWPP4"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+        const dbRefAnak = ref(db, "anak_yatim");
+
+        let dataLokalAnak = [];
+
+        // 1. Ambil Data Secara Real-Time dari Cloud
+        onValue(dbRefAnak, (snapshot) => {
+            const dataCloud = snapshot.val();
+            dataLokalAnak = [];
+            const tbody = document.getElementById("tabelBodyAnakYatim");
+            tbody.innerHTML = "";
+
+            if (!dataCloud) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-3">Belum ada data di Cloud. Silakan tambah data anak yatim baru!</td></tr>`;
+                return;
+            }
+
+            let nomor = 1;
+            for (let idUnik in dataCloud) {
+                let anak = dataCloud[idUnik];
+                anak.firebaseId = idUnik; 
+                dataLokalAnak.push(anak);
+
+                let badgeStatus = "bg-secondary";
+                if (anak.status === "Yatim") badgeStatus = "bg-primary";
+                if (anak.status === "Piatu") badgeStatus = "bg-info text-dark";
+                if (anak.status === "Yatim Piatu") badgeStatus = "bg-danger";
+
+                let badgeBantuan = anak.bantuan === "Menerima" ? "bg-success" : "bg-warning text-dark";
+
+                let row = `
+                    <tr>
+                        <td>${nomor++}</td>
+                        <td>
+                            <div class="fw-bold text-dark">${anak.nama}</div>
+                            <div class="text-muted small">NIK: ${anak.nik}</div>
+                        </td>
+                        <td><span class="badge ${badgeStatus}">${anak.status}</span></td>
+                        <td class="fw-bold text-dark">${anak.usia || anak.wali || '-'} Tahun</td>
+                        <td class="fw-semibold text-secondary">${anak.pj || '-'}</td>
+                        <td><span class="badge ${badgeBantuan}">${anak.bantuan}</span></td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-warning me-1" onclick="bukaModalUbahAnak('${idUnik}')">✏️ Ubah</button>
+                            <button class="btn btn-sm btn-danger" onclick="hapusDataAnak('${idUnik}')">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            }
+        });
+
+        // 2. Aksi Tambah Data Ke Cloud
+        document.getElementById("formTambahAnak").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const dataBaru = {
+                nama: document.getElementById("namaAnak").value,
+                nik: document.getElementById("nikAnak").value,
+                status: document.getElementById("statusAnak").value,
+                usia: document.getElementById("usiaAnak").value,
+                pj: document.getElementById("pjAnak").value,
+                bantuan: document.getElementById("bantuanAnak").value
+            };
+
+            push(dbRefAnak, dataBaru)
+                .then(() => {
+                    document.getElementById("formTambahAnak").reset();
+                    bootstrap.Modal.getInstance(document.getElementById('modalTambah')).hide();
+                    alert("Data Anak Yatim & Usia berhasil disimpan ke Cloud!");
+                });
+        });
+
+        // 3. Buka Modal Ubah & Isi Form Sesuai Data Lama
+        window.bukaModalUbahAnak = function(idUnik) {
+            const anak = dataLokalAnak.find(item => item.firebaseId === idUnik);
+            if (anak) {
+                document.getElementById("editIdAnak").value = idUnik;
+                document.getElementById("editNamaAnak").value = anak.nama;
+                document.getElementById("editNikAnak").value = anak.nik;
+                document.getElementById("editStatusAnak").value = anak.status;
+                document.getElementById("editUsiaAnak").value = anak.usia || anak.wali || '';
+                document.getElementById("editPjAnak").value = anak.pj || '';
+                document.getElementById("editBantuanAnak").value = anak.bantuan;
+                bootstrap.Modal.getOrCreateInstance(document.getElementById('modalUbah')).show();
+            }
+        }
+
+        // 4. Aksi Simpan Perubahan (Update) ke Cloud
+        document.getElementById("formUbahAnak").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const idUnik = document.getElementById("editIdAnak").value;
+            const dataUpdate = {
+                nama: document.getElementById("editNamaAnak").value,
+                nik: document.getElementById("editNikAnak").value,
+                status: document.getElementById("editStatusAnak").value,
+                usia: document.getElementById("editUsiaAnak").value,
+                pj: document.getElementById("editPjAnak").value,
+                bantuan: document.getElementById("editBantuanAnak").value
+            };
+
+            update(ref(db, "anak_yatim/" + idUnik), dataUpdate)
+                .then(() => {
+                    bootstrap.Modal.getInstance(document.getElementById('modalUbah')).hide();
+                    alert("Data Berhasil Diperbarui di Cloud!");
+                });
+        });
+
+        // 5. Aksi Hapus Data dari Cloud
+        window.hapusDataAnak = function(idUnik) {
+            if (confirm("Apakah Anda yakin ingin menghapus permanen data ini dari Cloud?")) {
+                remove(ref(db, "anak_yatim/" + idUnik));
+            }
+        }
+
+        // 6. Fitur Pencarian Real-Time
+        document.getElementById("kotakCari").addEventListener("input", function(e) {
+            const kataKunci = e.target.value.toLowerCase();
+            const tbody = document.getElementById("tabelBodyAnakYatim");
+            tbody.innerHTML = "";
+
+            const hasilFilter = dataLokalAnak.filter(a => {
+                const namaPj = a.pj ? a.pj.toLowerCase() : '';
+                const usiaAnak = a.usia ? a.usia.toString() : (a.wali ? a.wali.toString() : '');
+                return a.nama.toLowerCase().includes(kataKunci) || 
+                       a.nik.includes(kataKunci) || 
+                       usiaAnak.includes(kataKunci) ||
+                       namaPj.includes(kataKunci);
+            });
+
+            let nomor = 1;
+            hasilFilter.forEach((anak) => {
+                let badgeStatus = "bg-secondary";
+                if (anak.status === "Yatim") badgeStatus = "bg-primary";
+                if (anak.status === "Piatu") badgeStatus = "bg-info text-dark";
+                if (anak.status === "Yatim Piatu") badgeStatus = "bg-danger";
+
+                let badgeBantuan = anak.bantuan === "Menerima" ? "bg-success" : "bg-warning text-dark";
+
+                let row = `
+                    <tr>
+                        <td>${nomor++}</td>
+                        <td>
+                            <div class="fw-bold text-dark">${anak.nama}</div>
+                            <div class="text-muted small">NIK: ${anak.nik}</div>
+                        </td>
+                        <td><span class="badge ${badgeStatus}">${anak.status}</span></td>
+                        <td class="fw-bold text-dark">${anak.usia || anak.wali || '-'} Tahun</td>
+                        <td class="fw-semibold text-secondary">${anak.pj || '-'}</td>
+                        <td><span class="badge ${badgeBantuan}">${anak.bantuan}</span></td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-warning me-1" onclick="bukaModalUbahAnak('${anak.firebaseId}')">✏️ Ubah</button>
+                            <button class="btn btn-sm btn-danger" onclick="hapusDataAnak('${anak.firebaseId}')">🗑️ Hapus</button>
+                        </td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        });
+    </script>
+</body>
+</html>
